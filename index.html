@@ -18,6 +18,7 @@
             margin: 0;
             padding: 0;
             overflow-x: hidden;
+            color: #000;
         }
         .report-page {
             width: 210mm;
@@ -58,13 +59,6 @@
             font-weight: bold;
             height: 40px;
             vertical-align: middle;
-        }
-        .edu-table-main th div {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            height: 100%;
-            width: 100%;
         }
 
         .edu-table-main td {
@@ -114,56 +108,44 @@
             word-break: break-word;
         }
 
-        .footer-line {
-            position: absolute;
-            bottom: 5mm;
-            left: 15mm;
-            font-size: 10px;
-            color: #94a3b8;
-            font-weight: bold;
-            display: flex;
-            align-items: center;
-            gap: 4px;
-        }
-
+        /* شبكة الصور الموحدة */
         .evidence-grid {
             display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 8px;
+            gap: 10px;
             width: 100%;
+            justify-content: center;
+            margin-top: 5px;
+            grid-template-columns: repeat(4, 120px); 
         }
+        
         .evidence-item {
+            width: 120px;
+            height: 120px;
+            border: 1px solid #cbd5e1;
             border-radius: 4px;
             overflow: hidden;
-            border: 1px solid #cbd5e1;
-            aspect-ratio: 4/3;
-            background-color: #f8fafc;
+            background: white;
         }
+        
         .evidence-item img {
             width: 100%;
             height: 100%;
             object-fit: cover;
         }
 
-        .link-badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            background: #f1f5f9;
-            padding: 6px 12px;
-            border-radius: 20px;
-            border: 1px solid #cbd5e1;
-            color: #248fb2;
-            font-size: 13px;
-            font-weight: bold;
-            margin-top: 8px;
-        }
-
         .signature-area {
             margin-top: auto; 
-            padding-bottom: 25px;
             display: flex;
-            justify-content: flex-end;
+            justify-content: flex-start;
+            padding-bottom: 20px;
+        }
+
+        .footer-line {
+            text-align: center;
+            font-size: 10px;
+            color: #94a3b8;
+            margin-top: 5px;
+            font-family: sans-serif;
         }
 
         .no-print { font-family: 'Noto Kufi Arabic', sans-serif; }
@@ -192,36 +174,39 @@
             </div>
             <div>
                 <label class="block text-xs font-bold text-gray-600 mb-1">عنوان التقرير</label>
-                <input type="text" id="in-title" class="w-full border border-gray-300 p-2 rounded text-sm font-bold">
+                <input type="text" id="in-title" class="w-full border border-gray-300 p-2 rounded text-sm font-bold text-black">
             </div>
 
             <div class="grid grid-cols-2 gap-3 bg-slate-50 p-3 rounded border border-slate-200">
-                <div><label class="block text-[11px] font-bold text-gray-500 mb-1">اليوم</label><input type="text" id="in-day" class="w-full border border-gray-300 p-2 rounded text-sm"></div>
-                <div><label class="block text-[11px] font-bold text-gray-500 mb-1">التاريخ</label><input type="date" id="in-date" class="w-full border border-gray-300 p-2 rounded text-sm"></div>
-                <div><label class="block text-[11px] font-bold text-gray-500 mb-1">مدة التنفيذ</label><input type="text" id="in-duration" class="w-full border border-gray-300 p-2 rounded text-sm"></div>
-                <div><label class="block text-[11px] font-bold text-gray-500 mb-1">مكان التنفيذ</label><input type="text" id="in-location" class="w-full border border-gray-300 p-2 rounded text-sm"></div>
+                <div><label class="block text-[11px] font-bold text-gray-500 mb-1">اليوم</label><input type="text" id="in-day" class="w-full border border-gray-300 p-2 rounded text-sm text-black"></div>
+                <div><label class="block text-[11px] font-bold text-gray-500 mb-1">التاريخ</label><input type="text" id="in-date" class="w-full border border-gray-300 p-2 rounded text-sm text-black" placeholder="مثال: 1446/08/01"></div>
+                <div><label class="block text-[11px] font-bold text-gray-500 mb-1">مدة التنفيذ</label><input type="text" id="in-duration" class="w-full border border-gray-300 p-2 rounded text-sm text-black"></div>
+                <div><label class="block text-[11px] font-bold text-gray-500 mb-1">مكان التنفيذ</label><input type="text" id="in-location" class="w-full border border-gray-300 p-2 rounded text-sm text-black"></div>
+                <div><label class="block text-[11px] font-bold text-gray-500 mb-1">المستفيدون</label><input type="text" id="in-target" class="w-full border border-gray-300 p-2 rounded text-sm text-black"></div>
+                <div><label class="block text-[11px] font-bold text-gray-500 mb-1">عدد المستفيدين</label><input type="text" id="in-count" class="w-full border border-gray-300 p-2 rounded text-sm text-black"></div>
+                <div><label class="block text-[11px] font-bold text-gray-500 mb-1">المجال الإشرافي</label><input type="text" id="in-field" class="w-full border border-gray-300 p-2 rounded text-sm text-black"></div>
+                <div><label class="block text-[11px] font-bold text-gray-500 mb-1">نوع الشاهد</label><input type="text" id="in-evidence-type" class="w-full border border-gray-300 p-2 rounded text-sm text-black"></div>
             </div>
 
             <div>
                 <label class="block text-xs font-bold text-gray-600 mb-1">الأهداف</label>
-                <textarea id="in-goals" class="w-full border border-gray-300 p-2 rounded text-xs h-14"></textarea>
+                <textarea id="in-goals" class="w-full border border-gray-300 p-2 rounded text-xs h-14 text-black"></textarea>
             </div>
             <div>
                 <label class="block text-xs font-bold text-gray-600 mb-1">المؤشرات المستهدفة</label>
-                <textarea id="in-indicators" class="w-full border border-gray-300 p-2 rounded text-xs h-14"></textarea>
+                <textarea id="in-indicators" class="w-full border border-gray-300 p-2 rounded text-xs h-14 text-black"></textarea>
             </div>
             <div>
                 <label class="block text-xs font-bold text-gray-600 mb-1">الإجراءات المتخذة</label>
-                <textarea id="in-steps" class="w-full border border-gray-300 p-2 rounded text-xs h-20"></textarea>
+                <textarea id="in-steps" class="w-full border border-gray-300 p-2 rounded text-xs h-20 text-black"></textarea>
             </div>
 
-            <!-- حقول الشواهد المطورة بعد التعديل -->
             <div class="bg-sky-50 p-3 rounded-lg border border-sky-100">
                 <label class="block text-xs font-bold text-sky-800 mb-2">الشواهد والمرفقات</label>
                 <div class="space-y-3">
                     <div>
-                        <label class="block text-[10px] text-gray-500 mb-1">رابط الشواهد</label>
-                        <input type="url" id="in-evidence-link" class="w-full border border-gray-300 p-2 rounded text-xs" placeholder="https://...">
+                        <label class="block text-[10px] text-gray-500 mb-1">رابط الشواهد (سيكون تفاعلياً في PDF)</label>
+                        <input type="url" id="in-evidence-link" class="w-full border border-gray-300 p-2 rounded text-xs text-black" placeholder="https://...">
                     </div>
                     <div>
                         <label class="block text-[10px] text-gray-500 mb-1">تحميل صور</label>
@@ -232,7 +217,7 @@
 
             <div>
                 <label class="block text-xs font-bold text-gray-600 mb-1">اسم المشرف/ة التربوي/ة</label>
-                <input type="text" id="in-supervisor" class="w-full border border-gray-300 p-2 rounded text-sm font-bold">
+                <input type="text" id="in-supervisor" class="w-full border border-gray-300 p-2 rounded text-sm font-bold text-black">
             </div>
 
             <button onclick="exportToPDF()" class="w-full bg-[#248fb2] text-white font-bold py-4 rounded-lg hover:bg-sky-700 shadow-md transition-all mt-2 active:scale-95">
@@ -245,7 +230,6 @@
     <div class="flex-1 overflow-y-auto p-4 flex justify-center">
         <div id="capture-report" class="report-page">
             
-            <!-- الهيدر -->
             <div class="flex flex-col items-center mb-6 border-b-2 border-slate-100 pb-3">
                 <div class="header-text">
                     <div class="text-[17px]">وزارة التعليم</div>
@@ -254,12 +238,10 @@
                 </div>
             </div>
 
-            <!-- العنوان -->
             <div class="text-center mb-6">
-                <h1 id="out-title" class="text-2xl font-bold text-slate-800 border-b-2 border-slate-800 inline-block px-12 py-1">عنوان التقرير</h1>
+                <h1 id="out-title" class="text-2xl font-bold text-black border-b-2 border-black inline-block px-12 py-1">عنوان التقرير</h1>
             </div>
 
-            <!-- الجداول -->
             <table class="edu-table-main">
                 <thead>
                     <tr><th><div>اليوم</div></th><th><div>التاريخ</div></th><th><div>مدة التنفيذ</div></th><th><div>مكان التنفيذ</div></th></tr>
@@ -267,9 +249,14 @@
                 <tbody>
                     <tr><td id="out-day"></td><td id="out-date"></td><td id="out-duration"></td><td id="out-location"></td></tr>
                 </tbody>
+                <thead>
+                    <tr><th><div>المستفيدون</div></th><th><div>عدد المستفيدين</div></th><th><div>المجال الإشرافي</div></th><th><div>نوع الشاهد</div></th></tr>
+                </thead>
+                <tbody>
+                    <tr><td id="out-target"></td><td id="out-count"></td><td id="out-field"></td><td id="out-evidence-type"></td></tr>
+                </tbody>
             </table>
 
-            <!-- الأقسام -->
             <div class="side-section">
                 <div class="side-label">الأهداف</div>
                 <div id="out-goals" class="side-content whitespace-pre-wrap"></div>
@@ -285,33 +272,27 @@
 
             <div class="side-section">
                 <div class="side-label">المرفقات والشواهد</div>
-                <div class="side-content bg-slate-50 border-dashed border border-slate-200 flex-col gap-2" style="min-height: 140px; padding: 10px;">
-                    <!-- حاوية الرابط -->
+                <div class="side-content bg-slate-50 border-dashed border border-slate-200 flex-col gap-2" style="min-height: 160px; padding: 10px;">
                     <div id="out-evidence-link-container" class="hidden w-full flex justify-center pb-2">
-                        <div class="link-badge">
-                            <span class="text-lg">🔗</span>
-                            <span>رابط الشواهد:</span>
-                            <span id="out-evidence-link-text" class="font-normal underline break-all max-w-[400px]"></span>
+                        <div class="text-[13px] text-blue-700 font-bold">
+                            <span>🔗 رابط الشواهد:</span>
+                            <span id="out-evidence-link-text" class="underline break-all font-normal"></span>
                         </div>
                     </div>
-                    <!-- حاوية الصور -->
                     <div id="evidence-container" class="evidence-grid"></div>
                 </div>
             </div>
 
-            <!-- التوقيع -->
             <div class="signature-area">
                 <div class="text-center min-w-[220px]">
                     <div class="side-label !rounded-none !w-full">المشرف/ة التربوي/ة</div>
                     <div class="pt-4">
-                        <span id="out-supervisor" class="font-bold border-b border-slate-800 px-4 pb-1 text-[19px] text-black text-center inline-block min-w-[160px]"></span>
+                        <span id="out-supervisor" class="font-bold border-b border-black px-4 pb-1 text-[19px] text-black text-center inline-block min-w-[160px]"></span>
                     </div>
                 </div>
             </div>
 
-            <!-- الفوتر -->
             <div class="footer-line">
-                <div class="w-3 h-3 bg-[#248fb2] flex items-center justify-center text-white rounded-[2px] text-[6px]">🌐</div>
                 WWW.MOE.GOV.SA
             </div>
         </div>
@@ -319,17 +300,10 @@
 </div>
 
 <script>
-    function convertToHijri(dateString) {
-        if (!dateString) return "";
-        const date = new Date(dateString);
-        return new Intl.DateTimeFormat('ar-SA-u-ca-islamic-uma', {
-            day: '2-digit', month: '2-digit', year: 'numeric'
-        }).format(date) + " هـ";
-    }
-
     const fieldsMap = {
         'in-school': 'out-school', 'in-title': 'out-title', 'in-day': 'out-day', 'in-date': 'out-date',
-        'in-duration': 'out-duration', 'in-location': 'out-location',
+        'in-duration': 'out-duration', 'in-location': 'out-location', 'in-target': 'out-target',
+        'in-count': 'out-count', 'in-field': 'out-field', 'in-evidence-type': 'out-evidence-type',
         'in-goals': 'out-goals', 'in-indicators': 'out-indicators', 'in-steps': 'out-steps', 'in-supervisor': 'out-supervisor'
     };
 
@@ -337,20 +311,15 @@
         const input = document.getElementById(id);
         if (input) {
             input.addEventListener('input', (e) => {
-                const outElement = document.getElementById(fieldsMap[id]);
-                let val = e.target.value;
-                if (id === 'in-date' && val) val = convertToHijri(val);
-                outElement.innerText = val;
+                document.getElementById(fieldsMap[id]).innerText = e.target.value;
             });
         }
     });
 
-    // مراقبة حقل الرابط
     document.getElementById('in-evidence-link').addEventListener('input', (e) => {
         const link = e.target.value;
         const container = document.getElementById('out-evidence-link-container');
         const text = document.getElementById('out-evidence-link-text');
-        
         if (link.trim() !== "") {
             container.classList.remove('hidden');
             text.innerText = link;
@@ -366,7 +335,7 @@
                 const reader = new FileReader();
                 reader.onload = function(event) {
                     const div = document.createElement('div');
-                    div.className = 'evidence-item';
+                    div.className = 'evidence-item shadow-sm';
                     div.innerHTML = `<img src="${event.target.result}" alt="شاهد">`;
                     container.appendChild(div);
                 };
@@ -378,23 +347,46 @@
     async function exportToPDF() {
         const btn = document.querySelector('button[onclick="exportToPDF()"]');
         const originalText = btn.innerHTML;
-        btn.innerHTML = "جاري الحفظ...";
+        btn.innerHTML = "جاري الحفظ والربط...";
         btn.disabled = true;
         
         const element = document.getElementById('capture-report');
+        const linkElement = document.getElementById('out-evidence-link-text');
+        const linkUrl = document.getElementById('in-evidence-link').value;
+
         try {
+            // حساب إحداثيات الرابط لجعله تفاعلياً
+            let linkData = null;
+            if (linkUrl.trim() !== "") {
+                const rect = linkElement.getBoundingClientRect();
+                const reportRect = element.getBoundingClientRect();
+                linkData = {
+                    x: ((rect.left - reportRect.left) / reportRect.width) * 210,
+                    y: ((rect.top - reportRect.top) / reportRect.height) * 297,
+                    w: (rect.width / reportRect.width) * 210,
+                    h: (rect.height / reportRect.height) * 297
+                };
+            }
+
             const canvas = await html2canvas(element, { 
                 scale: 3, 
                 useCORS: true,
                 backgroundColor: '#ffffff'
             });
+
             const imgData = canvas.toDataURL('image/png', 1.0);
             const { jsPDF } = window.jspdf;
             const pdf = new jsPDF('p', 'mm', 'a4');
             pdf.addImage(imgData, 'PNG', 0, 0, 210, 297);
+
+            // تفعيل الرابط في ملف الـ PDF
+            if (linkData) {
+                pdf.link(linkData.x, linkData.y, linkData.w, linkData.h, { url: linkUrl });
+            }
+
             pdf.save(`تقرير_${document.getElementById('in-title').value || 'المدينة_المنورة'}.pdf`);
         } catch (error) { 
-            console.error("PDF Export Error:", error);
+            console.error(error);
         } finally {
             btn.innerHTML = originalText;
             btn.disabled = false;
